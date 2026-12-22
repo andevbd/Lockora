@@ -1,0 +1,24 @@
+Lockora Extension License
+
+Copyright (c) 2026 Lockora. All rights reserved.
+
+The Lockora PHP extension (the "Software") is provided free of charge.
+
+You may install and use the Software on any number of servers, including
+commercial web hosting servers, and redistribute the unmodified installer
+and binaries, provided this license notice is kept intact.
+
+You may not modify, reverse engineer, decompile, or disassemble the
+Software, except to the extent such restriction is prohibited by law.
+You may not use the Software to circumvent the protection of files you
+do not own or do not have a license to use.
+
+The Lockora Encoder is a separate commercial product and is not covered
+by this license.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
