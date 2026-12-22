@@ -59,7 +59,13 @@ curl -fsSL https://raw.githubusercontent.com/andevbd/lockora/main/install.sh | s
 
 The installer verifies that the extension loads on your server before enabling
 it, and automatically rolls back if verification fails — a build that does
-not load on your server changes nothing and cannot break your sites.
+not load on your server changes nothing and cannot break your sites. It
+test-loads each build from that PHP's own extension directory (not `/tmp`,
+which is often `noexec`/CageFS-isolated), writes `99-lockora.ini` into the
+ini scan directory the web server actually reads (for EasyApache that is
+`/opt/cpanel/ea-phpXX/root/etc/php.d`), and prints one result line per PHP
+binary plus a final enabled count. If no PHP version could be enabled it
+says so clearly and exits with an error instead of claiming success.
 
 The installer automatically detects every PHP installation on the server and
 installs the matching Lockora build for each one:
@@ -81,6 +87,21 @@ inherit it automatically** — no per-account setup is needed.
 php -m | grep -i lockora
 php -r "echo lockora_version();"
 ```
+
+On cPanel, check the exact PHP version your site uses, for example:
+
+```bash
+/opt/cpanel/ea-php84/root/usr/bin/php -m | grep -i lockora
+ls /opt/cpanel/ea-php84/root/etc/php.d/99-lockora.ini
+```
+
+**Troubleshooting:** if a site still reports Lockora as not installed, re-run
+the installer and read its per-version lines — each PHP binary shows its
+extension directory, ini scan directory and result. A `SKIPPED` line means
+that version was rolled back and nothing was enabled for it; the final line
+shows how many versions were actually enabled. After installing, restart
+Apache/LiteSpeed/PHP-FPM (the installer tries this automatically) so running
+web processes pick up the extension.
 
 <p align="center">
   <img src="assets/verify.png" alt="Verifying Lockora is installed" width="760">
