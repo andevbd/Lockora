@@ -1,5 +1,7 @@
 #!/bin/sh
-# Lockora installer for cPanel/WHM, CloudLinux and plain Linux servers.
+# Lockora installer for cPanel/WHM, CloudLinux 8+ and plain Linux servers.
+# Compatible with GLIBC 2.28+; no OpenSSL dependency. The installer
+# verifies the extension loads before enabling it and rolls back on failure.
 # One command installs Lockora for every PHP version found on the server
 # and enables it for all current and future accounts.
 #
@@ -33,9 +35,18 @@ for PHP_BIN in $(find_php_binaries); do
       echo "PHP $VER: no Lockora build available, skipped"; continue; }
   fi
 
+  # Safety check first: the build must load on this server BEFORE we
+  # enable it in php.ini, so an incompatible build can never break sites.
+  if ! "$PHP_BIN" -d "extension=$TMP/$SO" -m 2>/dev/null | grep -qi '^lockora$'; then
+    echo "PHP $VER: Lockora build does not load on this server, skipped (nothing changed)"
+    continue
+  fi
+
   install -m 755 "$TMP/$SO" "$EXT_DIR/lockora.so"
+  INI_FILE=""
   if [ -n "$INI_SCAN" ] && [ -d "$INI_SCAN" ]; then
-    printf '; Lockora - protected PHP runtime\nextension=lockora.so\n' > "$INI_SCAN/99-lockora.ini"
+    INI_FILE="$INI_SCAN/99-lockora.ini"
+    printf '; Lockora - protected PHP runtime\nextension=lockora.so\n' > "$INI_FILE"
   else
     echo "PHP $VER: add 'extension=lockora.so' to php.ini manually"
   fi
@@ -44,7 +55,10 @@ for PHP_BIN in $(find_php_binaries); do
     echo "PHP $VER: Lockora installed and enabled"
     installed=$((installed + 1))
   else
-    echo "PHP $VER: installation could not be verified"
+    # Roll back: remove ini + extension so PHP is exactly as before.
+    [ -n "$INI_FILE" ] && rm -f "$INI_FILE"
+    rm -f "$EXT_DIR/lockora.so"
+    echo "PHP $VER: verification failed, rolled back (nothing changed)"
   fi
 done
 

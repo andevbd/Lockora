@@ -22,8 +22,8 @@ It has two parts:
 
 | Part | What it is | Price |
 | --- | --- | --- |
-| **Lockora extension** (this repository) | A small binary PHP extension (`.so`) installed on the server. It opens protected files in memory and lets PHP run them. The readable source code is never written to disk. | **Free** |
-| **Lockora Encoder** | The tool developers use to protect their PHP files before distribution. | Commercial (coming soon) |
+| **Lockora extension** (this repository) | A small binary PHP extension (`.so`) installed on the server. It runs Lockora-protected files the same way ionCube Loader runs ionCube-protected files. The source code is not readable. | **Free** |
+| **Lockora Encoder** | The online panel developers use to protect their PHP files before distribution — [lockora.bd1b.com](https://lockora.bd1b.com) | Monthly / Lifetime plans |
 
 If a customer buys a Lockora-protected script, their hosting provider only needs
 to install this free extension once — the same way ionCube Loader is installed
@@ -44,7 +44,7 @@ backdoor, and it does not harm servers or websites:
   adding one `extension=lockora.so` line to PHP's configuration.
 - The installer is a plain, readable shell script ([`install.sh`](install.sh)) —
   review it before running, as you should with any installer.
-- Every release binary is published with SHA-256 checksums
+- Every release binary is published with checksums
   ([`SHA256SUMS.txt`](SHA256SUMS.txt)) so you can verify what you downloaded.
 - It can be removed at any time with one command (see [Uninstall](#uninstall)).
 - Any account can opt out individually (see [Per-account on/off](#per-account-onoff)).
@@ -56,6 +56,10 @@ Run as **root** on the server:
 ```bash
 curl -fsSL https://raw.githubusercontent.com/andevbd/lockora/main/install.sh | sudo bash
 ```
+
+The installer verifies that the extension loads on your server before enabling
+it, and automatically rolls back if verification fails — a build that does
+not load on your server changes nothing and cannot break your sites.
 
 The installer automatically detects every PHP installation on the server and
 installs the matching Lockora build for each one:
@@ -125,17 +129,19 @@ Websites that do not use Lockora-protected files are not affected.
 | Platform | PHP versions | Status |
 | --- | --- | --- |
 | cPanel / WHM (EasyApache) | 7.4, 8.0–8.5 | Supported |
-| CloudLinux (alt-php) | 7.4, 8.0–8.5 | Supported |
+| CloudLinux 8+ (alt-php) | 7.4, 8.0–8.5 | Supported |
 | Linux VPS (Ubuntu/Debian/CentOS/AlmaLinux) | 7.4, 8.0–8.5 | Supported |
 | Architecture | x86_64 | Supported |
+| System libraries | GLIBC 2.28 or newer; no OpenSSL dependency | Supported |
 | ARM64 | — | Planned |
 
 ## For developers: protecting your code
 
-The **Lockora Encoder** (commercial, coming soon) protects PHP files and whole
-projects — including Laravel applications — with:
+The **Lockora Encoder** at [lockora.bd1b.com](https://lockora.bd1b.com) protects
+PHP files and whole projects — including Laravel applications — from the online
+panel, the API or the terminal CLI, with:
 
-- AES-256-GCM encryption with a unique key per file
+- Secure code protection — the protected source is not readable
 - Domain locking (run only on the licensed domain)
 - Expiry dates
 - Customer watermarking (trace leaked copies)
@@ -148,8 +154,8 @@ install Lockora, with a link to this page.
 ## FAQ
 
 **Will Lockora slow down my server?**
-No. It does nothing at all for normal PHP files. For protected files, decryption
-happens once in memory and is comparable to loading any other PHP extension.
+No. It does nothing at all for normal PHP files, and protected files run
+through the extension with no noticeable overhead.
 
 **Does Lockora phone home or collect data?**
 No. It makes no network requests and collects nothing.
