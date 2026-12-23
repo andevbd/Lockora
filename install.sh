@@ -169,6 +169,20 @@ fi
 [ -x /scripts/restartsrv_httpd ] && /scripts/restartsrv_httpd --graceful >/dev/null 2>&1 || true
 [ -x /scripts/restartsrv_apache_php_fpm ] && /scripts/restartsrv_apache_php_fpm >/dev/null 2>&1 || true
 
+# CloudLinux CageFS keeps a per-account copy of the filesystem. Without a
+# refresh, existing accounts keep seeing the old php.d and report Lockora
+# as missing even though it is enabled on the server. Refresh the skeleton
+# and remount accounts so they pick up the new extension immediately.
+if [ -x /usr/sbin/cagefsctl ]; then
+  echo "CageFS detected: refreshing account filesystems..."
+  /usr/sbin/cagefsctl --force-update >/dev/null 2>&1 \
+    && echo "CageFS skeleton updated" \
+    || echo "WARNING: CageFS update failed; run: cagefsctl --force-update"
+  /usr/sbin/cagefsctl --remount-all >/dev/null 2>&1 \
+    && echo "CageFS accounts remounted" \
+    || echo "WARNING: CageFS remount failed; run: cagefsctl --remount-all"
+fi
+
 echo ""
 echo "Done. Lockora is enabled for $installed PHP version(s) on this server."
 echo "All current and future cPanel accounts can run Lockora-protected files."
