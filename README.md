@@ -33,12 +33,10 @@ Lockora is a code-protection system for PHP developers who sell or distribute
 commercial PHP software — scripts, panels, plugins and Laravel applications.
 Protected files run normally, but their source code is not readable.
 
-It has two parts:
-
-| Part | What it is | Price |
-| --- | --- | --- |
-| **Lockora extension** (this repository) | A small binary PHP extension (`.so`) installed on the server. It runs Lockora-protected files the same way ionCube Loader runs ionCube-protected files. | **Free** |
-| **Lockora Encoder** | The online panel developers use to protect their PHP files before distribution — [lockora.bd1b.com](https://lockora.bd1b.com) | Monthly / Lifetime plans |
+This repository provides the **Lockora extension**: a small binary PHP
+extension (`.so`) installed on the server. It runs Lockora-protected files
+the same way ionCube Loader runs ionCube-protected files. It is **free** to
+install and use.
 
 If a customer buys a Lockora-protected script, their hosting provider only
 needs to install this free extension **once** — the same way ionCube Loader
@@ -256,11 +254,10 @@ files are not affected.
 
 ---
 
-## For developers: protecting your code
+## Protected files
 
-The **Lockora Encoder** at [lockora.bd1b.com](https://lockora.bd1b.com) protects
-PHP files and whole projects — including Laravel applications — from the online
-panel, the API or the terminal CLI, with:
+Lockora-protected PHP files and projects — including Laravel applications —
+may use:
 
 - Secure code protection — the protected source is not readable
 - Domain locking (run only on the licensed domain)
@@ -268,9 +265,9 @@ panel, the API or the terminal CLI, with:
 - Customer watermarking (trace leaked copies)
 - Anti-tamper integrity checking
 
-Your customers' servers only need this free extension. If the extension is
-missing, a protected file shows a clear message asking the hosting provider to
-install Lockora, with a link to this page.
+Servers only need this free extension to run protected files. If the
+extension is missing, a protected file shows a clear message asking the
+hosting provider to install Lockora, with a link to this page.
 
 ---
 
@@ -309,7 +306,6 @@ Everything else on the server keeps working normally.
 
 The Lockora extension is free to install and use on any number of servers,
 including commercial hosting. See [LICENSE](LICENSE) for the full terms.
-The Lockora Encoder is a separate commercial product.
 
 ## Support
 
